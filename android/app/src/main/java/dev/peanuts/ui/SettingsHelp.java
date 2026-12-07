@@ -64,7 +64,7 @@ public final class SettingsHelp {
         put(m, "Show / hide button", "The small button at the top centre of the game that hides the on-screen controls.", "On");
         put(m, "Controller: in-game panel", "How a controller opens the in-game menus: pressed, the game menu; held, the quick menu. By touch, swipe in from the left edge for the game menu or from the right edge for the quick menu.", "Home, or hold − and +");
         put(m, "Quick menu button", "A button of your own that opens the quick menu in a game at once. Home (on the AYN Thor: Back) still opens the game menu, and held the quick menu.", "Not set");
-        put(m, "Capture button", "Controller combo or single dedicated button that takes a Switch-style screenshot in any game and saves it to the screenshot folder.", "Off");
+        put(m, "Capture button", "Controller combo or single dedicated button that takes a Switch-style screenshot in any game and saves it to the screenshot folder. Combos such as L3 + R3 still pass their button presses through to the game; a custom single button is consumed so the game never sees it.", "Off");
         put(m, "Rumble", "Lets games rumble the controller, or the phone when no controller is connected.", "On");
         // Screens
         put(m, "Bottom screen", "On a device with a second screen: the game you are on, with Play and its page, while you are in the app. Off leaves that screen to Android.", "On");
