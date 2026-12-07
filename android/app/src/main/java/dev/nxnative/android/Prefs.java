@@ -632,7 +632,7 @@ final class Prefs {
         return v < 0 ? 0 : Math.min(v, 100);
     }
     static void audioVolume(Context c, int pct) {
-        of(c).edit().putInt("audio_volume", Math.max(0, Math.min(pct, 100))).commit();
+        of(c).edit().putInt("audio_volume", Math.max(0, Math.min(pct, 100))).apply();
     }
     static int audioVolumeStep(Context c) { return Math.min(10, Math.max(0, (audioVolume(c) + 5) / 10)); }
 
