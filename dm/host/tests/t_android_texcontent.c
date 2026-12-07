@@ -35,9 +35,13 @@ int main(void) {
     CHECK(vka_tc_sampled_content(1, NVN_TEXTURE_FLAGS_LINEAR_RENDER_TARGET, OK_P, 0, 0, 1, 1, 1) == 0, "a LINEAR_RENDER_TARGET texture took its storage");
     CHECK(vka_tc_sampled_content(1, NVN_TEXTURE_FLAGS_SPARSE, OK_P, 0, 0, 1, 1, 1) == 0, "a SPARSE texture took its storage through this rule (it has its own)");
 
-    // COMPRESSIBLE: out on NVN2 (kartnative's rule), in on NVN1 (FFXII flags its whole UI pool: a CPU-filled texture holds plain texels)
+    // COMPRESSIBLE and IMAGE: out on NVN2 (kartnative's rule), in on NVN1 when data is present at first sample
+    // (FFXII flags its UI pool COMPRESSIBLE; Tears of the Kingdom flags sampled VFX/asset textures IMAGE)
     CHECK(vka_tc_sampled_content(1, NVN_TEXTURE_FLAGS_COMPRESSIBLE, OK_P, 0, 0, 1, 1, 1) == 0, "a COMPRESSIBLE texture took its storage on NVN2");
     CHECK(vka_tc_sampled_content(0, NVN_TEXTURE_FLAGS_COMPRESSIBLE, OK_P, 0, 0, 1, 1, 1) == 1, "a COMPRESSIBLE texture with data was kept out on NVN1");
+    CHECK(vka_tc_sampled_content(0, NVN_TEXTURE_FLAGS_IMAGE, OK_P, 0, 0, 1, 1, 1) == 1, "an IMAGE texture with data was kept out on NVN1");
+    CHECK(vka_tc_sampled_content(0, NVN_TEXTURE_FLAGS_IMAGE, OK_P, 0, 0, 1, 1, 0) == 0, "a zeroed IMAGE texture took its storage on NVN1");
+    CHECK(vka_tc_sampled_content(0, NVN_TEXTURE_FLAGS_IMAGE, OK_P, 0, 0, 1, 0, 1) == 0, "an IMAGE texture not first used as a sample took its storage on NVN1");
 
     // a CPU_UNCACHED pool is CPU-writable: the fill's conditions (a flush, data) stay in storage_mode, not here
     CHECK(vka_tc_sampled_content(0, OK_T, NVN_MEMORY_POOL_FLAGS_CPU_UNCACHED, 0, 0, 1, 1, 1) == 1, "a CPU_UNCACHED pool's texture with data was kept out");
